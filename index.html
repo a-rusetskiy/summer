@@ -14,12 +14,13 @@
   :root {
     --bg: #faf9f4;
     --card: #ffffff;
-    --ink: #3a3833;
-    --ink-soft: #807a6e;
+    --ink: #2a2620;
+    --ink-soft: #5a5346;
     --sage: #8a9678;
-    --sage-deep: #5e6d52;
+    --sage-deep: #4d5d44;
     --sage-light: #b8c2ac;
-    --line: #e6e3d8;
+    --line: #d8d3c2;
+    --callout: #f3efe2;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,7 +30,7 @@
     background: var(--bg);
     color: var(--ink);
     font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.6;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
@@ -65,12 +66,13 @@
     position: relative;
     text-align: center;
     z-index: 2;
-    padding: 0 18%;
+    width: 64%;
   }
 
   .invite-eyebrow {
     font-family: 'Jost', sans-serif;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 400;
     color: var(--ink-soft);
     margin-bottom: 26px;
     opacity: 0;
@@ -114,8 +116,9 @@
     margin-top: 26px;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: clamp(13px, 2.4vw, 16px);
+    font-size: clamp(14px, 2.6vw, 17px);
     color: var(--ink-soft);
+    font-weight: 500;
     line-height: 1.5;
     opacity: 0;
     animation: fadeUp 1s ease-out 0.9s forwards;
@@ -126,12 +129,12 @@
     text-align: center;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 19px;
+    font-size: 20px;
     line-height: 1.6;
-    color: var(--ink-soft);
+    color: var(--ink);
     margin: 40px auto 60px;
-    max-width: 460px;
-    font-weight: 300;
+    max-width: 480px;
+    font-weight: 500;
   }
 
   /* ── SCHEDULE ────────────────────────── */
@@ -326,9 +329,10 @@
     text-align: center;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    color: var(--ink-soft);
+    color: var(--ink);
     margin-bottom: 18px;
-    font-size: 15px;
+    font-size: 16px;
+    font-weight: 500;
   }
   .submit-buttons {
     display: grid;
@@ -371,15 +375,32 @@
   }
 
   .telegram-note {
-    margin-top: 14px;
+    margin-top: 18px;
+    padding: 14px 18px;
     text-align: center;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--callout);
+    border-radius: 12px;
+    line-height: 1.55;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+  .telegram-note strong {
+    font-weight: 500;
+    color: var(--sage-deep);
+  }
+  .telegram-note kbd {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: 'Jost', sans-serif;
     font-size: 11px;
-    color: var(--ink-soft);
-    opacity: 0.6;
-    font-style: italic;
-    letter-spacing: 0.02em;
-    font-family: 'Cormorant Garamond', serif;
-    line-height: 1.4;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 2px;
   }
 
   .toast {
@@ -434,14 +455,15 @@
   @media (max-width: 600px) {
     main { padding: 24px 16px 32px; }
     .hero { margin-bottom: 16px; }
-    .hero-content { padding: 0 14%; }
+    .hero-content { width: 76%; }
+    .invite-eyebrow { font-size: 13px; }
     form { padding: 28px 22px; border-radius: 16px; }
     .schedule-item { grid-template-columns: 64px 1fr; gap: 16px; }
     .schedule-time { font-size: 20px; }
     .submit-buttons { grid-template-columns: 1fr; }
     .submit-buttons button { font-size: 11px; letter-spacing: 0.12em; padding: 13px 14px; }
     .submit-buttons button.primary { padding: 15px 14px; }
-    .invite-text { margin: 24px auto 48px; font-size: 17px; }
+    .invite-text { margin: 24px auto 48px; font-size: 18px; }
     .schedule { margin-bottom: 60px; }
     .rsvp-divider .line { width: 40px; }
   }
@@ -576,7 +598,7 @@
         <button type="button" onclick="send('copy')" class="full-width">Скопировать ответ</button>
       </div>
       <p class="telegram-note">
-        Для Telegram: после открытия чата вставьте текст (Ctrl+V или ⌘V)
+        <strong>Если выбран Telegram:</strong> ответ скопируется автоматически. В&nbsp;открывшемся чате вставьте текст — <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>V</kbd> на компьютере или долгое нажатие&nbsp;→&nbsp;«Вставить» на телефоне.
       </p>
     </div>
 
@@ -752,27 +774,28 @@
       leafCount: leafCountPerBranch
     });
 
-    // Кластеры бутонов как акценты (12–16)
+    // Кластеры бутонов как акценты — распределяем равномерно по окружности
     let rnd = mulberry32(seed + 5000);
-    const budClusters = 12 + Math.floor(rnd() * 5);
+    const budClusters = 10;
     for (let i = 0; i < budClusters; i++) {
-      const angle = rnd() * 360;
+      const baseAngle = (i / budClusters) * 360 + (rnd() - 0.5) * 18;
+      const angle = (baseAngle + 360) % 360;
       const distToGap = Math.min(
         Math.abs(angle - 270),
         360 - Math.abs(angle - 270)
       );
       if (distToGap < gapWidth / 2 + 6) continue;
 
-      const r = baseRadius + (rnd() - 0.4) * 30;
+      const r = baseRadius + (rnd() - 0.4) * 26;
       const rad = angle * Math.PI / 180;
       const bx0 = 300 + r * Math.cos(rad);
       const by0 = 300 + r * Math.sin(rad);
 
-      const count = 3 + Math.floor(rnd() * 3);
+      const count = 3 + Math.floor(rnd() * 2);
       for (let b = 0; b < count; b++) {
-        const bx = bx0 + (rnd() - 0.5) * 10;
-        const by = by0 + (rnd() - 0.5) * 10;
-        const br = 1.2 + rnd() * 1.5;
+        const bx = bx0 + (rnd() - 0.5) * 9;
+        const by = by0 + (rnd() - 0.5) * 9;
+        const br = 1.2 + rnd() * 1.3;
         const op = 0.5 + rnd() * 0.3;
         svg.appendChild(makeBud(bx, by, br, op, 700 + i * 50 + b * 22));
       }
@@ -850,8 +873,15 @@
 
     if (channel === 'telegram') {
       copyToClipboard(msg);
-      showToast('Ответ скопирован — вставьте его в чат');
-      setTimeout(() => window.open(`https://t.me/${CONTACT.telegram}`, '_blank'), 500);
+      // Грубый, но надёжный alert — гарантирует, что инструкцию прочитают
+      // перед переходом в Telegram (там вставить текст вручную)
+      window.alert(
+        'Ответ скопирован.\n\n' +
+        'Сейчас откроется Telegram. В чате с молодожёнами вставьте текст ' +
+        '(Ctrl+V на компьютере или долгое нажатие → «Вставить» на телефоне) ' +
+        'и отправьте сообщение.'
+      );
+      window.open(`https://t.me/${CONTACT.telegram}`, '_blank');
     }
     else if (channel === 'whatsapp') {
       const encoded = encodeURIComponent(msg);
