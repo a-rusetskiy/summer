@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<title>Александр и Елена · 11 июля 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f4;
+    --card: #ffffff;
+    --ink: #3a3833;
+    --ink-soft: #807a6e;
+    --sage: #8a9678;
+    --sage-deep: #5e6d52;
+    --sage-light: #b8c2ac;
+    --line: #e6e3d8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 40px;
+  }
+
+  /* ── HERO ────────────────────────────── */
+  .hero {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    max-width: 600px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 1.2s ease-out;
+  }
+
+  .wreath {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    padding: 0 18%;
+  }
+
+  .invite-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 26px;
+    opacity: 0;
+    animation: fadeUp 1s ease-out 0.3s forwards;
+  }
+
+  .names {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1;
+    opacity: 0;
+    animation: fadeUp 1s ease-out 0.5s forwards;
+  }
+  .names .name {
+    display: block;
+    font-size: clamp(38px, 8.5vw, 70px);
+    letter-spacing: -0.005em;
+  }
+  .names .and {
+    display: block;
+    font-size: clamp(18px, 3vw, 24px);
+    color: var(--sage);
+    margin: 8px 0;
+    font-weight: 300;
+  }
+
+  .date {
+    margin-top: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(22px, 4vw, 32px);
+    color: var(--sage-deep);
+    letter-spacing: 0.12em;
+    opacity: 0;
+    animation: fadeUp 1s ease-out 0.7s forwards;
+  }
+
+  .place {
+    margin-top: 26px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(13px, 2.4vw, 16px);
+    color: var(--ink-soft);
+    line-height: 1.5;
+    opacity: 0;
+    animation: fadeUp 1s ease-out 0.9s forwards;
+  }
+
+  /* ── INVITE TEXT ─────────────────────── */
+  .invite-text {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 40px auto 60px;
+    max-width: 460px;
+    font-weight: 300;
+  }
+
+  /* ── SCHEDULE ────────────────────────── */
+  .schedule {
+    margin: 0 auto 80px;
+    max-width: 500px;
+  }
+
+  .schedule-title {
+    text-align: center;
+    margin-bottom: 32px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+  .schedule-title::before,
+  .schedule-title::after {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--sage-light);
+    vertical-align: middle;
+    margin: 0 14px;
+    position: relative;
+    top: -2px;
+  }
+
+  .schedule-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .schedule-item:last-child { border-bottom: none; }
+
+  .schedule-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--sage);
+    text-align: right;
+  }
+  .schedule-content {
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 300;
+  }
+  .schedule-content .where {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  /* ── RSVP DIVIDER ────────────────────── */
+  .rsvp-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 auto 32px;
+  }
+  .rsvp-divider .line {
+    width: 60px;
+    height: 1px;
+    background: var(--sage-light);
+  }
+  .rsvp-divider .label {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+
+  /* ── FORM ─────────────────────────────── */
+  form {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 40px 36px;
+  }
+
+  .field { margin-bottom: 28px; }
+  .field:last-of-type { margin-bottom: 0; }
+
+  label.field-label {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+
+  .multi-hint {
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-style: italic;
+    color: var(--ink-soft);
+    opacity: 0.7;
+    font-size: 11px;
+    font-family: 'Cormorant Garamond', serif;
+    margin-left: 4px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--ink);
+    transition: border-color 0.3s;
+    font-weight: 400;
+  }
+  input[type="text"]:focus {
+    outline: none;
+    border-bottom-color: var(--sage);
+  }
+  input::placeholder {
+    color: var(--ink-soft);
+    font-style: italic;
+    opacity: 0.7;
+  }
+
+  /* Pills */
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .radio-group input[type="radio"],
+  .radio-group input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .radio-group label {
+    display: inline-block;
+    padding: 11px 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 300;
+  }
+  .radio-group label:hover {
+    border-color: var(--sage);
+    color: var(--sage-deep);
+  }
+  .radio-group input:checked + label {
+    background: var(--sage);
+    color: var(--bg);
+    border-color: var(--sage);
+  }
+
+  .conditional {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.3s ease, margin 0.4s ease;
+  }
+  .conditional.show {
+    max-height: 1200px;
+    opacity: 1;
+    margin-top: 28px;
+  }
+
+  /* Submit */
+  .submit-area {
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .submit-hint {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+    font-size: 15px;
+  }
+  .submit-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .submit-buttons button {
+    padding: 14px 16px;
+    border: 1px solid var(--sage);
+    background: transparent;
+    color: var(--sage-deep);
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-weight: 400;
+    border-radius: 999px;
+  }
+  .submit-buttons button:hover {
+    background: var(--sage);
+    color: #fff;
+  }
+  .submit-buttons button.primary,
+  .submit-buttons button.full-width {
+    grid-column: 1 / -1;
+    background: var(--sage);
+    color: #fff;
+    padding: 16px;
+  }
+  .submit-buttons button.full-width {
+    background: transparent;
+    color: var(--sage-deep);
+    padding: 14px 16px;
+  }
+  .submit-buttons button.primary:hover {
+    background: var(--sage-deep);
+    border-color: var(--sage-deep);
+  }
+
+  .telegram-note {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-soft);
+    opacity: 0.6;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1.4;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 1000;
+    box-shadow: 0 8px 30px rgba(58, 56, 51, 0.18);
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    margin-top: 70px;
+    color: var(--sage);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+  }
+  footer .heart { margin-left: 4px; }
+
+  /* Animations */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .leaf {
+    opacity: 0;
+    animation: leafIn 1.6s ease-out forwards;
+  }
+  @keyframes leafIn {
+    from { opacity: 0; }
+    to { opacity: var(--leaf-opacity, 0.7); }
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    main { padding: 24px 16px 32px; }
+    .hero { margin-bottom: 16px; }
+    .hero-content { padding: 0 14%; }
+    form { padding: 28px 22px; border-radius: 16px; }
+    .schedule-item { grid-template-columns: 64px 1fr; gap: 16px; }
+    .schedule-time { font-size: 20px; }
+    .submit-buttons { grid-template-columns: 1fr; }
+    .submit-buttons button { font-size: 11px; letter-spacing: 0.12em; padding: 13px 14px; }
+    .submit-buttons button.primary { padding: 15px 14px; }
+    .invite-text { margin: 24px auto 48px; font-size: 17px; }
+    .schedule { margin-bottom: 60px; }
+    .rsvp-divider .line { width: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+
+  <!-- ───── HERO ───── -->
+  <section class="hero">
+    <svg class="wreath" viewBox="0 0 600 600" id="mainWreath" aria-hidden="true"></svg>
+
+    <div class="hero-content">
+      <div class="invite-eyebrow">Приглашаем вас на свадьбу</div>
+      <h1 class="names">
+        <span class="name">Александр</span>
+        <span class="and">и</span>
+        <span class="name">Елена</span>
+      </h1>
+      <div class="date">11.07.2026</div>
+      <div class="place">Бутырский ЗАГС · Городская Ферма на ВДНХ</div>
+    </div>
+  </section>
+
+  <!-- ───── INVITE TEXT ───── -->
+  <p class="invite-text">
+    Дорогая семья, будем рады встретить этот день с&nbsp;вами.<br/>
+    Камерно, тепло, в&nbsp;кругу самых близких.
+  </p>
+
+  <!-- ───── SCHEDULE ───── -->
+  <div class="schedule">
+    <div class="schedule-title">программа дня</div>
+
+    <div class="schedule-item">
+      <div class="schedule-time">14:30</div>
+      <div class="schedule-content">
+        Сбор гостей
+        <span class="where">Бутырский ЗАГС, Москва</span>
+      </div>
+    </div>
+
+    <div class="schedule-item">
+      <div class="schedule-time">15:15</div>
+      <div class="schedule-content">
+        Церемония росписи
+        <span class="where">Бутырский ЗАГС</span>
+      </div>
+    </div>
+
+    <div class="schedule-item">
+      <div class="schedule-time">16:00</div>
+      <div class="schedule-content">
+        Трансфер
+        <span class="where">ЗАГС → ВДНХ</span>
+      </div>
+    </div>
+
+    <div class="schedule-item">
+      <div class="schedule-time">16:30</div>
+      <div class="schedule-content">
+        Застолье
+        <span class="where">Городская Ферма на ВДНХ, кафе «Ферма»</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── RSVP DIVIDER ───── -->
+  <div class="rsvp-divider">
+    <span class="line"></span>
+    <span class="label">RSVP</span>
+    <span class="line"></span>
+  </div>
+
+  <!-- ───── FORM ───── -->
+  <form id="rsvpForm" onsubmit="return false;">
+
+    <div class="field">
+      <label class="field-label" for="guestName">Ваше имя</label>
+      <input type="text" id="guestName" name="guestName" required autocomplete="name" />
+    </div>
+
+    <div class="field">
+      <label class="field-label">Будете ли вы</label>
+      <div class="radio-group" id="attending-group">
+        <input type="radio" id="att-yes" name="attending" value="Приду" checked />
+        <label for="att-yes">С радостью приду</label>
+        <input type="radio" id="att-no" name="attending" value="Не смогу" />
+        <label for="att-no">К сожалению, не смогу</label>
+      </div>
+    </div>
+
+    <div class="conditional show" id="details">
+
+      <div class="field">
+        <label class="field-label">Основное блюдо</label>
+        <div class="radio-group">
+          <input type="radio" id="dish-beef" name="dish" value="Говяжья вырезка" />
+          <label for="dish-beef">Говяжья вырезка</label>
+          <input type="radio" id="dish-salmon" name="dish" value="Стейк из лосося" />
+          <label for="dish-salmon">Стейк из лосося</label>
+          <input type="radio" id="dish-chicken" name="dish" value="Цыплёнок кавказский" />
+          <label for="dish-chicken">Цыплёнок кавказский</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Напитки <span class="multi-hint">можно несколько</span></label>
+        <div class="radio-group">
+          <input type="checkbox" id="dr-white" name="drink" value="Белое вино" />
+          <label for="dr-white">Белое вино</label>
+          <input type="checkbox" id="dr-red" name="drink" value="Красное вино" />
+          <label for="dr-red">Красное вино</label>
+          <input type="checkbox" id="dr-champ" name="drink" value="Шампанское" />
+          <label for="dr-champ">Шампанское</label>
+          <input type="checkbox" id="dr-vodka" name="drink" value="Водка" />
+          <label for="dr-vodka">Водка</label>
+          <input type="checkbox" id="dr-soft" name="drink" value="Безалкогольное" />
+          <label for="dr-soft">Безалкогольное</label>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="submit-area">
+      <p class="submit-hint">Выберите, как удобнее отправить</p>
+      <div class="submit-buttons">
+        <button type="button" class="primary" onclick="send('telegram')">Отправить в Telegram</button>
+        <button type="button" onclick="send('whatsapp')">WhatsApp</button>
+        <button type="button" onclick="send('email')">Email</button>
+        <button type="button" onclick="send('copy')" class="full-width">Скопировать ответ</button>
+      </div>
+      <p class="telegram-note">
+        Для Telegram: после открытия чата вставьте текст (Ctrl+V или ⌘V)
+      </p>
+    </div>
+
+  </form>
+
+  <footer>с любовью<span class="heart">♡</span></footer>
+
+</main>
+
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+  // ── КОНТАКТЫ ─────────────────────────
+  const CONTACT = {
+    telegram: 'a_rusetskiy',
+    whatsapp: '79037353017',
+    email:    'a.rusetskiy@yandex.ru'
+  };
+
+  // ── ВЕНОК: ДВЕ НЕПРЕРЫВНЫЕ ДУГИ ─────
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function mulberry32(seed) {
+    return function() {
+      let t = seed += 0x6D2B79F5;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const LEAF_COLORS = [
+    '#8a9678', '#7e8a6b', '#94a085', '#9caf8f',
+    '#6b7860', '#5a6b50',
+    '#a8b29a', '#b5c0a8',
+    '#88947a', '#7d8a70',
+    '#9bab84', '#a0b08c'
+  ];
+  const BUD_COLOR = '#9caf8f';
+
+  const NS = 'http://www.w3.org/2000/svg';
+
+  function makeLeaf(x, y, angleDeg, length, width, color, opacity, delay) {
+    const leaf = document.createElementNS(NS, 'path');
+    const L = length;
+    const W = width;
+    leaf.setAttribute('d', `M 0 0 Q ${(L * 0.4).toFixed(1)} ${(-W).toFixed(1)} ${L.toFixed(1)} 0 Q ${(L * 0.4).toFixed(1)} ${W.toFixed(1)} 0 0 Z`);
+    leaf.setAttribute('fill', color);
+    leaf.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angleDeg.toFixed(1)})`);
+    leaf.setAttribute('class', 'leaf');
+    leaf.style.setProperty('--leaf-opacity', opacity.toFixed(2));
+    leaf.style.animationDelay = delay + 'ms';
+    return leaf;
+  }
+
+  function makeBud(x, y, radius, opacity, delay) {
+    const bud = document.createElementNS(NS, 'circle');
+    bud.setAttribute('cx', x.toFixed(1));
+    bud.setAttribute('cy', y.toFixed(1));
+    bud.setAttribute('r', radius.toFixed(1));
+    bud.setAttribute('fill', BUD_COLOR);
+    bud.setAttribute('class', 'leaf');
+    bud.style.setProperty('--leaf-opacity', opacity.toFixed(2));
+    bud.style.animationDelay = delay + 'ms';
+    return bud;
+  }
+
+  function drawArcBranch(svg, opts) {
+    const { cx, cy, radius, startAngle, endAngle, direction, seed, leafCount } = opts;
+    let rnd = mulberry32(seed);
+
+    let totalArc;
+    if (direction === 1) {
+      totalArc = (endAngle - startAngle + 360) % 360;
+    } else {
+      totalArc = (startAngle - endAngle + 360) % 360;
+    }
+    if (totalArc === 0) totalArc = 360;
+
+    // Сначала рисуем сам стебель — тонкую дугу. Это даёт композиции структуру:
+    // листья читаются как «растущие на ветке», а не как разбросанная пыль.
+    const startRad = startAngle * Math.PI / 180;
+    const endRad = endAngle * Math.PI / 180;
+    const sx = cx + radius * Math.cos(startRad);
+    const sy = cy + radius * Math.sin(startRad);
+    const ex = cx + radius * Math.cos(endRad);
+    const ey = cy + radius * Math.sin(endRad);
+    const largeArc = totalArc > 180 ? 1 : 0;
+    const sweep = direction === 1 ? 1 : 0;
+
+    const stem = document.createElementNS(NS, 'path');
+    stem.setAttribute('d', `M ${sx.toFixed(1)} ${sy.toFixed(1)} A ${radius} ${radius} 0 ${largeArc} ${sweep} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
+    stem.setAttribute('stroke', '#7a8669');
+    stem.setAttribute('stroke-width', '0.6');
+    stem.setAttribute('fill', 'none');
+    stem.setAttribute('stroke-linecap', 'round');
+    stem.setAttribute('class', 'leaf');
+    stem.style.setProperty('--leaf-opacity', '0.38');
+    stem.style.animationDelay = '0ms';
+    svg.appendChild(stem);
+
+    // Листья — сидят близко к стеблю и растут наружу с предсказуемым углом
+    for (let i = 0; i < leafCount; i++) {
+      const t = (i + 0.5) / leafCount + (rnd() - 0.5) * (0.5 / leafCount);
+      const arcPos = totalArc * t;
+      const angle = (startAngle + direction * arcPos + 360) % 360;
+
+      // Уменьшенный радиальный разброс: листья прилегают к стеблю
+      const rJitter = (rnd() - 0.5) * 10;
+      const r = radius + rJitter;
+      const rad = angle * Math.PI / 180;
+      const px = cx + r * Math.cos(rad);
+      const py = cy + r * Math.sin(rad);
+
+      const baseSide = (i % 2 === 0) ? 1 : -1;
+      const side = rnd() < 0.9 ? baseSide : -baseSide;
+
+      // Угол листа: уверенно наружу + сторона + небольшой случайный наклон
+      const sideOffset = side * (40 + rnd() * 22);
+      let leafAngle = angle + sideOffset + (rnd() - 0.5) * 10;
+      if (rnd() < 0.05) leafAngle += 180;
+
+      const sizeRoll = rnd();
+      let len, wid;
+      if (sizeRoll < 0.18) {
+        len = 7 + rnd() * 4;
+        wid = len * (0.22 + rnd() * 0.06);
+      } else if (sizeRoll < 0.85) {
+        len = 12 + rnd() * 7;
+        wid = len * (0.18 + rnd() * 0.06);
+      } else {
+        len = 19 + rnd() * 7;
+        wid = len * (0.16 + rnd() * 0.05);
+      }
+
+      const color = LEAF_COLORS[Math.floor(rnd() * LEAF_COLORS.length)];
+      const opacity = 0.6 + rnd() * 0.28;
+      const delay = 200 + i * 18;
+
+      svg.appendChild(makeLeaf(px, py, leafAngle, len, wid, color, opacity, delay));
+    }
+  }
+
+  function drawWreath(svgId, options) {
+    const svg = document.getElementById(svgId);
+    const {
+      baseRadius = 235,
+      seed = 42,
+      leafCountPerBranch = 32,
+      gapWidth = 24
+    } = options;
+
+    const gapStart = 270 - gapWidth / 2;
+    const gapEnd = 270 + gapWidth / 2;
+
+    // Правая ветка: верх-справа CW через правый бок к низу
+    drawArcBranch(svg, {
+      cx: 300, cy: 300, radius: baseRadius,
+      startAngle: gapEnd,
+      endAngle: 90,
+      direction: 1,
+      seed: seed,
+      leafCount: leafCountPerBranch
+    });
+
+    // Левая ветка: верх-слева CCW через левый бок к низу
+    drawArcBranch(svg, {
+      cx: 300, cy: 300, radius: baseRadius,
+      startAngle: gapStart,
+      endAngle: 90,
+      direction: -1,
+      seed: seed + 1000,
+      leafCount: leafCountPerBranch
+    });
+
+    // Кластеры бутонов как акценты (12–16)
+    let rnd = mulberry32(seed + 5000);
+    const budClusters = 12 + Math.floor(rnd() * 5);
+    for (let i = 0; i < budClusters; i++) {
+      const angle = rnd() * 360;
+      const distToGap = Math.min(
+        Math.abs(angle - 270),
+        360 - Math.abs(angle - 270)
+      );
+      if (distToGap < gapWidth / 2 + 6) continue;
+
+      const r = baseRadius + (rnd() - 0.4) * 30;
+      const rad = angle * Math.PI / 180;
+      const bx0 = 300 + r * Math.cos(rad);
+      const by0 = 300 + r * Math.sin(rad);
+
+      const count = 3 + Math.floor(rnd() * 3);
+      for (let b = 0; b < count; b++) {
+        const bx = bx0 + (rnd() - 0.5) * 10;
+        const by = by0 + (rnd() - 0.5) * 10;
+        const br = 1.2 + rnd() * 1.5;
+        const op = 0.5 + rnd() * 0.3;
+        svg.appendChild(makeBud(bx, by, br, op, 700 + i * 50 + b * 22));
+      }
+    }
+
+    // Несколько мелких листиков рядом с венком — для естественной небрежности.
+    // Держим близко к стеблю, чтобы не выглядело как мусор.
+    for (let i = 0; i < 12; i++) {
+      const angle = rnd() * 360;
+      const distToGap = Math.min(
+        Math.abs(angle - 270),
+        360 - Math.abs(angle - 270)
+      );
+      if (distToGap < gapWidth / 2 && rnd() < 0.7) continue;
+
+      const rOffset = (rnd() < 0.5) ? 14 + rnd() * 14 : -(10 + rnd() * 12);
+      const r = baseRadius + rOffset;
+      const rad = angle * Math.PI / 180;
+      const px = 300 + r * Math.cos(rad);
+      const py = 300 + r * Math.sin(rad);
+
+      const len = 5 + rnd() * 5;
+      const wid = len * 0.22;
+      const leafAngle = angle + (rnd() - 0.5) * 60;
+      const color = LEAF_COLORS[Math.floor(rnd() * LEAF_COLORS.length)];
+      const opacity = 0.4 + rnd() * 0.3;
+      svg.appendChild(makeLeaf(px, py, leafAngle, len, wid, color, opacity, 900 + i * 25));
+    }
+  }
+
+  // ── ИНТЕРАКТИВ ────────────────────
+  const details = document.getElementById('details');
+  document.querySelectorAll('input[name="attending"]').forEach(r => {
+    r.addEventListener('change', e => {
+      if (e.target.value === 'Приду') details.classList.add('show');
+      else details.classList.remove('show');
+    });
+  });
+
+  function buildMessage() {
+    const form = document.getElementById('rsvpForm');
+    const data = new FormData(form);
+
+    const name = data.get('guestName')?.trim();
+    if (!name) {
+      showToast('Пожалуйста, укажите ваше имя');
+      const inp = document.getElementById('guestName');
+      inp.focus();
+      inp.scrollIntoView({behavior: 'smooth', block: 'center'});
+      return null;
+    }
+
+    const attending = data.get('attending');
+    const lines = [];
+    lines.push('RSVP · Свадьба Александра и Елены');
+    lines.push('11 июля 2026');
+    lines.push('───────────────────────');
+    lines.push(`Гость: ${name}`);
+    lines.push(`Ответ: ${attending}`);
+
+    if (attending === 'Приду') {
+      const dish = data.get('dish');
+      const drinks = data.getAll('drink');
+      lines.push(`Блюдо: ${dish || '— не выбрано'}`);
+      const drinkStr = drinks.length > 0 ? drinks.join(', ') : '— не выбрано';
+      lines.push(`Напитки: ${drinkStr}`);
+    }
+
+    return lines.join('\n');
+  }
+
+  function send(channel) {
+    const msg = buildMessage();
+    if (!msg) return;
+
+    if (channel === 'telegram') {
+      copyToClipboard(msg);
+      showToast('Ответ скопирован — вставьте его в чат');
+      setTimeout(() => window.open(`https://t.me/${CONTACT.telegram}`, '_blank'), 500);
+    }
+    else if (channel === 'whatsapp') {
+      const encoded = encodeURIComponent(msg);
+      window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encoded}`, '_blank');
+    }
+    else if (channel === 'email') {
+      const subject = encodeURIComponent('RSVP · Свадьба 11.07.2026');
+      const body = encodeURIComponent(msg);
+      window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
+    }
+    else if (channel === 'copy') {
+      copyToClipboard(msg);
+      showToast('Скопировано — отправьте удобным способом');
+    }
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  function showToast(text) {
+    const toast = document.getElementById('toast');
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  // ── СТАРТ ──────────────────────────
+  drawWreath('mainWreath', { baseRadius: 235, seed: 42, leafCountPerBranch: 32, gapWidth: 24 });
+</script>
+
+</body>
+</html>
